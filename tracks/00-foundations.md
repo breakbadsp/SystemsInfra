@@ -2,7 +2,7 @@
 
 The hardware and OS model everything else rests on. Much of this is already familiar from trading work; the aim here is to **measure** it, not just know it. Measurements land in SI-02 and SI-03.
 
-The live week-by-week plan is [`ROADMAP.md`](../ROADMAP.md). This file is the topic catalog. Keep ticking checkboxes here. Weeks 1 to 12 cover a slice of these topics at light depth; the rest wait until after the week 13 specialization decision.
+The live week-by-week plan is [`ROADMAP.md`](../ROADMAP.md). This file is the topic catalog. Keep ticking checkboxes here. Week 1 is timers. Week 4 folds CPU caches and TLB next to the GPU memory hierarchy. Host pipeline, branches, false sharing, syscalls, and scheduling wait until after the week 13 specialization decision unless a later lab needs them. Rust stays a light add-on next to C++ labs, not its own week.
 
 Each checkbox below has a short block: what to **read** (primary sources first), what to **do** on my own Linux box, how to **break** it on purpose, and how I'll **know** I have it. The checkboxes are unchanged, so progress tracking works as before.
 

@@ -2,7 +2,7 @@
 
 Systems that stay correct when processes crash, disks lie, clocks drift and networks partition. The breadth labs cover overload, packet loss, model checking, and restart recovery. The depth projects are SI-10 and SI-11.
 
-The live week-by-week plan is [`ROADMAP.md`](../ROADMAP.md).
+The live week-by-week plan is [`ROADMAP.md`](../ROADMAP.md). Overload and bounded queues are now part of weeks 9 and 12 (KV capacity and failure under load). TLA+ on an order state machine is after week 13 unless an OMS bug needs a model sooner.
 
 ## Failure models
 
