@@ -3,10 +3,10 @@
 Learning log and project workspace for one goal: **become an expert in systems infrastructure**, with the emphasis on **performance, reliability and robustness**, across three domains:
 
 - **Trading and HFT infra:** market data, order paths, kernel bypass, tick-to-trade latency
-- **AI infra:** GPU kernels, inference engines, distributed serving
+- **AI inference infra:** GPU kernels, transformer internals, serving engines, distributed inference, cost and reliability under load
 - **The shared core:** CPUs, memory, OS, networking, storage, consensus, measurement
 
-These domains are more alike than different. Each comes down to moving bytes through a hierarchy with bounded tail latency, without losing data when things fail. The roadmap covers the shared map first, then goes deep in one or two areas.
+These domains are more alike than different. Each comes down to moving bytes through a hierarchy with bounded tail latency, without losing data when things fail. After week 1 (timers), the live roadmap goes GPU-first toward inference infrastructure. CPU-side depth stays in the tracks and returns after the week 13 specialization choice.
 
 Owner: Sachin. Background: senior C++ on a sell-side OMS core. Time: about 8 to 10 hours a week.
 
@@ -16,9 +16,9 @@ Owner: Sachin. Background: senior C++ on a sell-side OMS core. Time: about 8 to 
 
 | Folder | What goes there |
 |:--|:--|
-| [`ROADMAP.md`](ROADMAP.md) | The live plan: one subject per week, then a specialization choice at week 13 |
+| [`ROADMAP.md`](ROADMAP.md) | The live plan: one subject per week, GPU-first from week 2, specialization choice at week 13 |
 | [`tracks/`](tracks/) | Topic catalog: checklists, resources, exit criteria. Reference while doing the weekly plan |
-| [`projects/`](projects/) | Project catalog (SI-01 to SI-14) plus one folder per project when it starts |
+| [`projects/`](projects/) | Project catalog (SI-01 to SI-18) plus one folder per project when it starts |
 | [`log/`](log/) | Weekly entries grouped by month |
 | [`notes/`](notes/) | Concept notes written in my own words, one file per topic |
 | [`templates/`](templates/) | Templates for projects, notes, and weekly entries |
@@ -45,7 +45,7 @@ Follow the [weekly workflow](ROADMAP.md#weekly-workflow) and keep one [entry](te
 | 1 | [Performance engineering](tracks/01-performance.md) | Measurement, profiling, benchmarking, tuning |
 | 2 | [Reliability and correctness](tracks/02-reliability.md) | Consensus, deterministic simulation, fault injection, verification |
 | 3 | [Low-latency and HFT infra](tracks/03-low-latency-hft.md) | Market data, kernel bypass, time sync, tick-to-trade |
-| 4 | [AI infra](tracks/04-ai-infra.md) | GPUs, CUDA, inference engines, distributed serving |
+| 4 | [Inference infrastructure](tracks/04-ai-infra.md) | GPU architecture, CUDA, transformers, serving, inference operations |
 | 5 | [Storage and distributed systems](tracks/05-storage-distributed.md) | Storage engines, io_uring, durability, replication |
 
 Tracks are the catalog. The sequence is the [roadmap](ROADMAP.md).

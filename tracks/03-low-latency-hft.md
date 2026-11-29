@@ -2,7 +2,7 @@
 
 The full path from a packet on the wire to an order on the wire, and every microsecond in between. Builds on modern_exchng_cpp (exchange side) by now building the participant side.
 
-The live week-by-week plan is [`ROADMAP.md`](../ROADMAP.md). Week 10 is the Linux receive path and an AF_XDP reading, not SI-07. SI-06, SI-07 and SI-08 are low-latency trading depth after week 13, if that specialization is chosen. Keep ticking checkboxes here.
+The live week-by-week plan is [`ROADMAP.md`](../ROADMAP.md). The Linux receive path, packet loss, and AF_XDP reading are after week 13, not a breadth week. SI-06, SI-07 and SI-08 are low-latency trading depth after week 13, if that specialization is chosen. Keep ticking checkboxes here.
 
 ## Market structure
 
