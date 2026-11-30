@@ -58,9 +58,15 @@ Do not treat a missing GPU as a skipped week. Compile the lab on the CPU machine
 
 ## Week 2 · 2026-11-30 · GPU architecture
 
-**Why** Inference cost is mostly how work maps onto SMs and HBM. An OMS has the same shape: work mapped onto cores and caches, with a tail when it does not fit. You cannot place a kernel, a KV cache, or a batch until you can name the hardware.
+**Why it matters.** A GPU is thousands of simple lanes behind a memory system that feeds them. SMs (streaming multiprocessors) run the threads. Threads move in warps of 32 that execute one instruction together (SIMT). HBM is high-bandwidth memory with high latency. Most inference time and cost comes down to two questions: does the work keep the SMs busy, and can HBM feed them fast enough? You cannot reason about a kernel, a batch size or a KV cache until you can name these parts and know their numbers for your device. It is the same problem you already know from the OMS: work mapped onto cores and caches, and a tail when it does not fit.
 
-**Study** [CUDA C++ Programming Guide: hardware implementation](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#hardware-implementation) (SMs, warps, SIMT). [An Even Easier Introduction to CUDA](https://developer.nvidia.com/blog/even-easier-introduction-cuda/) for the launch model. Skim your CPU cache sizes with `lscpu -C` so week 4 has a host baseline.
+**Where it is used.**
+- AI inference: decode is usually limited by HBM bandwidth, because every token reads all the weights and the KV cache. Batching exists to reuse each byte read across more requests.
+- AI training: large clusters lose real time to the hardware itself. Meta's Llama 3 paper reports 466 job interruptions in a 54-day pre-training window on up to 16K H100s. Of the 419 unexpected ones, faulty GPUs caused 30.1% and HBM3 memory caused 17.2%. Knowing the parts is also knowing what fails.
+- Trading: GPUs are used for risk, options pricing and backtests, not the tick-to-trade path. The reason is the launch and PCIe copy latency you will measure this week.
+- Your OMS: host-to-device copy cost is the same lesson as crossing a process or NIC boundary. Bulk transfers amortize the cost; small chatty transfers pay it on every call.
+
+**Study** [CUDA Programming Guide, 1.2 Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html), section 1.2.2 GPU Hardware Model (SMs, warps, SIMT). About 60 min. NVIDIA restructured the guide (last updated Oct 31, 2026) and the old `#hardware-implementation` anchor now lands on the index page. [An Even Easier Introduction to CUDA](https://developer.nvidia.com/blog/even-easier-introduction-cuda/) for the launch model. Optional: [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783), section 3.3.4 Reliability, for real GPU and HBM failure rates at scale. About 15 min. Skim your CPU cache sizes with `lscpu -C` so week 4 has a host baseline.
 
 **Prototype** Query the device (`cudaGetDeviceProperties` or `nvidia-smi -q`). Record SM count, clock, global memory, L2 size, and the advertised memory bus. Time `cudaMemcpy` HostToDevice, DeviceToHost, and DeviceToDevice at a few sizes. If you have no GPU this week, compile the query program and run it on Colab, Kaggle, or a rental. Start [SI-15](projects/README.md#si-15-cuda-kernel-lab) as the folder for these numbers.
 
