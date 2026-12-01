@@ -19,7 +19,7 @@ See the [GPU access](../ROADMAP.md#gpu-access) note on the roadmap. Breadth assu
 ## Breadth: GPU architecture and CUDA (weeks 2 to 5)
 
 - [ ] Execution model: SMs, warps, SIMT, divergence, occupancy, latency hiding
-  - **Read:** CUDA programming guide, hardware implementation. Occupancy as warps per SM versus the limiter (registers, shared memory, warp slots).
+  - **Read:** [CUDA Programming Guide, 1.2 Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html), section 1.2.2 GPU Hardware Model (SMs, warps, SIMT). Occupancy as warps per SM versus the limiter (registers, shared memory, warp slots).
   - **Do (week 2, SI-15):** `cudaGetDeviceProperties`, copy bandwidth in three directions.
   - **Break:** launch a kernel with a tiny block size and watch occupancy drop.
   - **Know:** warp size, how many warps you launched, and whether occupancy was limited by resources or by the launch.
