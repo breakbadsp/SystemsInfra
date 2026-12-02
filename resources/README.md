@@ -11,3 +11,4 @@ Future weeks get the same treatment: add a file here when the week's sources are
 | Week | File |
 |:--:|:--|
 | 1 | [Timers and latency histograms](week-01-timers-and-histograms.md) |
+| 2 | [GPU architecture](week-02-gpu-architecture.md) |
